@@ -1,6 +1,8 @@
-# Data Platform Project
+# Kafka Data Pipeline
 
-This project is a local development data platform using Apache Airflow, Kafka, and Spark.
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/DEEDARK9/kafka-data-pipeline)
+
+This repository contains a local development data platform powered by **Apache Airflow**, **Kafka**, and **Spark**.
 
 ## Infrastructure
 
@@ -29,11 +31,16 @@ A web interface is available to view topics and messages:
 
 ## Getting Started
 
-1. Start all services:
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/DEEDARK9/kafka-data-pipeline.git
+   cd kafka-data-pipeline
+   ```
+2. **Start all services**:
    ```bash
    docker-compose up -d
    ```
-2. Access Airflow UI: `http://localhost:8080` (Default: `airflow`/`airflow`)
+3. **Access Airflow UI**: Navigate to `http://localhost:8080` (Default Credentials: `airflow` / `airflow`)
 
 ## Apache Spark & Jupyter Lab
 
@@ -76,8 +83,12 @@ docker exec -it jupyter jupyter nbconvert --to python /home/jovyan/work/streamin
 
 ## Development Setup
 
-1. **Rebuild Spark Image** (if dependencies change in `requirements.txt`):
-   ```bash
-   docker-compose up -d --build spark-master spark-worker
-   ```
-2. **Persistence**: Data for Kafka and Zookeeper is stored in `./data/kafka` and `./data/zookeeper`.
+- **Rebuild Spark Image** (if dependencies change in `requirements.txt`):
+  ```bash
+  docker-compose up -d --build spark-master spark-worker
+  ```
+- **Persistence**: Data for Kafka and Zookeeper is automatically stored in `./data/kafka` and `./data/zookeeper` directories.
+- **Teardown**:
+  ```bash
+  docker-compose down
+  ```
