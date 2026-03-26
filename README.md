@@ -82,7 +82,7 @@ docker exec -it jupyter jupyter nbconvert --to python /home/jovyan/work/streamin
 | **Zookeeper** | 2181 | 2181 | `localhost:2181` |
 
 ## Development Setup
-
+ 
 - **Rebuild Spark Image** (if dependencies change in `requirements.txt`):
   ```bash
   docker-compose up -d --build spark-master spark-worker
